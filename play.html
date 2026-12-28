@@ -1,0 +1,34 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이지재생 | 영상 시청</title><style>
+:root{--ink:#38334b;--muted:#777187;--purple:#7664df;--pink:#ffe0ed;--blue:#dceeff;--green:#ddf7e7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#f0f5ff,#f3fff6);min-height:100vh}
+header{max-width:1100px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:1.4rem;font-weight:900;color:#5145a5;text-decoration:none}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:9px 12px;border-radius:12px;background:#fff;text-decoration:none;color:#5145a5;font-weight:700;font-size:.92rem}
+main{max-width:1100px;margin:auto;padding:22px 20px 50px}.panel{background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:26px;padding:26px;box-shadow:0 14px 40px #50408012}
+h1{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.6rem)}h2{margin-top:0}.muted{color:var(--muted);line-height:1.65}
+button,.button{border:0;border-radius:12px;padding:11px 16px;background:var(--purple);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#eef0ff;color:#5145a5}input,textarea{padding:12px;border:1px solid #dce2ef;border-radius:12px;font:inherit;width:100%;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tile,.video-card{background:white;border:1px solid #ececf5;border-radius:18px;padding:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.notice{background:#fff8e8;color:#85682d;padding:13px;border-radius:13px;margin-top:14px}
+video{width:100%;max-height:520px;background:#151515;border-radius:16px}.video-card video{max-height:180px}
+footer{text-align:center;padding:24px;color:var(--muted)}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}}
+
+.searchbar{display:flex;gap:8px;margin:18px 0}.searchbar input{margin:0}.video-card{cursor:pointer}.video-card:hover{box-shadow:0 8px 24px #50408018}.empty{padding:22px;text-align:center;color:var(--muted)}
+</style></head><body><header><a class="logo" href="index.html">🌈 ez Super Lab</a><nav>
+<a href="index.html">홈</a><a href="play.html">이지재생</a><a href="video.html">이지영상</a>
+<a href="search.html">이지검색</a><a href="board.html">이지보드</a></nav></header><main><section class="panel">
+<h1>▶️ 이지재생</h1><p class="muted">영상을 찾아보고 감상하는 시청 공간이에요.</p>
+<div class="searchbar"><input id="query" placeholder="영상 제목이나 설명 검색"><button id="searchBtn">검색</button></div>
+<div class="tile" id="watchArea" style="display:none;margin-bottom:20px"><h2 id="watchTitle"></h2><video id="player" controls playsinline></video><p id="watchDesc" class="muted"></p><button class="secondary" id="closePlayer">닫기</button></div>
+<h2>영상 둘러보기</h2><div id="videos" class="grid"></div>
+<div class="notice">현재는 이 브라우저의 이지영상에서 등록한 영상만 표시됩니다. 공개 채널 검색과 여러 사람 사이의 영상 공유를 지원하려면 서버·데이터베이스·로그인 기능을 연결해야 해요.</div>
+</section></main><footer>© 2026 ez Super Lab</footer>
+<script>
+const DB='ezSuperLabMedia',STORE='videos';let currentUrl=null;
+function openDB(){return new Promise((ok,no)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{if(!q.result.objectStoreNames.contains(STORE))q.result.createObjectStore(STORE,{keyPath:'id',autoIncrement:true})};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function all(){const d=await openDB();return new Promise((ok,no)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+function watch(v){if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=URL.createObjectURL(v.blob);player.src=currentUrl;watchTitle.textContent=v.title;watchDesc.textContent=v.description||'';watchArea.style.display='block';watchArea.scrollIntoView({behavior:'smooth',block:'start'})}
+async function render(){const q=query.value.trim().toLowerCase(),root=videos;root.innerHTML='';let list=await all();list=list.filter(v=>(v.title+' '+(v.description||'')).toLowerCase().includes(q)).sort((a,b)=>b.created-a.created);for(const v of list){const card=document.createElement('article');card.className='video-card';const title=document.createElement('h3');title.textContent=v.title;const desc=document.createElement('p');desc.textContent=v.description||'설명 없음';const meta=document.createElement('p');meta.className='muted';meta.textContent=new Date(v.created).toLocaleDateString();const btn=document.createElement('button');btn.textContent='재생하기';btn.onclick=()=>watch(v);card.append(title,desc,meta,btn);root.append(card)}if(!list.length)root.innerHTML='<div class="empty">검색 결과가 없어요. 이지영상에서 먼저 영상을 등록해 보세요.</div>'}
+searchBtn.onclick=render;query.addEventListener('keydown',e=>{if(e.key==='Enter')render()});closePlayer.onclick=()=>{player.pause();player.removeAttribute('src');player.load();watchArea.style.display='none';if(currentUrl)URL.revokeObjectURL(currentUrl);currentUrl=null};render();
+</script></body></html>
