@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>이지레시피 | ez Super Lab</title>
+<style>
+:root{--ink:#302b3d;--muted:#746e80;--pink:#ffe4ef;--blue:#e3efff;--green:#e4f6e9;--card:#fff;--line:#eee8f0;--accent:#7657b5}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff5f8,#f2f6ff,#f3fff6);min-height:100vh}
+header{padding:42px 20px 30px;text-align:center}header .tag{display:inline-block;background:#fff;border:1px solid var(--line);border-radius:99px;padding:7px 13px;color:var(--accent);font-size:13px;font-weight:bold}
+h1{font-size:clamp(27px,5vw,42px);margin:15px 0 9px}header p{color:var(--muted);margin:0}
+main{max-width:1100px;margin:auto;padding:0 18px 50px}
+.tools{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin:8px 0 24px}
+input,select{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:#fff;color:var(--ink);font-size:15px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(235px,1fr));gap:16px}
+.card{background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:18px;padding:18px;box-shadow:0 5px 20px #42335b0b}
+.card .top{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.badge{font-size:12px;border-radius:99px;padding:5px 9px;background:var(--blue)}
+.num{font-weight:bold;color:var(--accent)}
+h2{font-size:19px;margin:13px 0 7px}.desc{font-size:14px;color:var(--muted);min-height:38px;line-height:1.5}
+.meta{font-size:13px;color:var(--muted);margin:12px 0}
+button{cursor:pointer;border:0;border-radius:11px;padding:10px 13px;background:var(--accent);color:white;font-weight:bold}
+button.secondary{background:#f1edf8;color:var(--accent)}
+.details{display:none;border-top:1px solid var(--line);margin-top:14px;padding-top:12px;font-size:14px;line-height:1.65}
+.details.open{display:block}.details strong{display:block;margin-top:9px}
+.shopping{margin-top:28px;background:#fff;border:1px solid var(--line);border-radius:18px;padding:20px}
+.shopping h2{margin-top:0}.checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+.save-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-top:18px}.save-status{font-size:13px;color:var(--muted)}
+label{display:flex;gap:8px;align-items:center;font-size:14px}input[type=checkbox]{accent-color:var(--accent)}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:24px}
+.empty{text-align:center;color:var(--muted);padding:30px;display:none}
+@media(max-width:520px){header{padding-top:30px}.tools>*{width:100%}}
+
+header.site-header{max-width:1100px;margin:auto;padding:18px 20px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.site-logo{font-size:1.35rem;font-weight:900;color:#5145a5;text-decoration:none}
+.home-link{display:inline-block;padding:9px 13px;border-radius:12px;background:#fff;color:#5145a5;text-decoration:none;font-weight:700;border:1px solid #eee8f0}
+    </style>
+</head>
+<body>
+<header class="site-header"><a class="site-logo" href="https://jwsuh1103-ux.github.io/ez/">🌈 ez Super Lab</a><a class="home-link" href="https://jwsuh1103-ux.github.io/ez/">← 이지슈퍼랩 홈으로</a></header>
+<header>
+ <span class="tag">ez Super Lab · 이지레시피</span>
+ <h1>🍽️ 이번 주 추천 메뉴 14가지</h1>
+ <p>한식 · 중식 · 일식 · 양식 · 간단 요리까지, 이번 주 식탁을 풍성하게!</p>
+</header>
+<main>
+ <div class="tools">
+  <input id="search" type="search" placeholder="메뉴 이름이나 재료 검색" aria-label="메뉴 검색">
+  <select id="category" aria-label="종류 선택"><option value="전체">전체 메뉴</option><option>한식</option><option>중식</option><option>일식</option><option>양식</option><option>간단 요리</option></select>
+ </div>
+ <section class="grid" id="grid"></section><div class="empty" id="empty">검색 결과가 없어. 다른 단어로 찾아봐!</div>
+ <section class="shopping">
+  <h2>🛒 이번 주 장보기 체크리스트</h2>
+  <p class="desc">필요한 재료를 체크하면서 장을 봐!</p>
+  <div class="checks" id="checks"></div>
+  <div class="save-row">
+   <button type="button" id="saveShopping">🖼️ 장보기 목록 PNG 다운로드</button>
+   <span class="save-status" id="saveStatus" role="status" aria-live="polite">체크한 재료를 저장해 두면 다음에 다시 볼 수 있어!</span>
+  </div>
+ </section>
+</main>
+<footer>이지레시피 · 이번 주 메뉴 14가지</footer>
+<script>
+const recipes=[
+{cat:"한식",name:"소불고기 덮밥",time:"20분",desc:"달콤짭짤한 불고기를 밥 위에 듬뿍!",ingredients:"소고기, 양파, 당근, 대파, 밥, 간장, 설탕, 마늘",steps:["소고기를 간장 3큰술, 설탕 1큰술, 다진 마늘에 버무려.","양파와 당근을 얇게 썰어.","팬에 고기와 채소를 볶아 충분히 익혀.","밥 위에 올리고 참기름을 조금 둘러 완성!"],sub:"소고기 대신 돼지고기나 버섯을 사용해도 좋아."},
+{cat:"중식",name:"새우볶음밥",time:"15분",desc:"냉장고 속 채소로 뚝딱 만드는 볶음밥.",ingredients:"밥, 새우, 달걀, 대파, 당근, 간장",steps:["달걀을 풀어 팬에서 스크램블해.","새우와 잘게 썬 채소를 볶아.","밥을 넣고 덩어리를 풀며 볶아.","간장으로 간하고 달걀을 섞어 완성!"],sub:"새우 대신 햄, 닭고기, 두부를 넣어도 좋아."},
+{cat:"일식",name:"일본식 달걀말이",time:"10분",desc:"부드럽고 촉촉한 달걀 반찬.",ingredients:"달걀 3개, 설탕, 소금, 식용유",steps:["달걀에 설탕 조금과 소금을 넣어 풀어.","약불로 달군 팬에 얇게 부어.","반쯤 익으면 한쪽부터 돌돌 말아.","남은 달걀물을 나누어 붓고 반복해 완성!"],sub:"설탕 대신 올리고당을 아주 조금 넣어도 돼."},
+{cat:"양식",name:"토마토 치즈 파스타",time:"20분",desc:"토마토소스와 치즈의 친근한 조합.",ingredients:"파스타면, 토마토소스, 양파, 치즈, 올리브유",steps:["끓는 물에 파스타면을 포장지 안내대로 삶아.","팬에 올리브유와 양파를 볶아.","토마토소스를 넣고 2~3분 끓여.","면을 넣어 섞고 치즈를 올려 완성!"],sub:"토마토소스 대신 잘 익은 토마토를 으깨 사용해도 좋아."},
+{cat:"한식",name:"참치 김치찌개",time:"20분",desc:"밥 한 공기와 잘 어울리는 얼큰한 찌개.",ingredients:"김치, 참치캔, 두부, 양파, 대파, 물",steps:["냄비에 김치와 양파를 볶아.","물과 참치 국물을 넣고 끓여.","두부와 참치를 넣어 5~7분 더 끓여.","대파를 넣고 간을 맞춰 완성!"],sub:"참치 대신 돼지고기나 버섯을 넣어도 좋아."},
+{cat:"중식",name:"간장 닭볶음",time:"25분",desc:"간장 양념으로 짭짤달콤하게 볶은 닭고기.",ingredients:"닭고기, 감자, 양파, 간장, 올리고당, 마늘",steps:["닭고기를 한입 크기로 자르고 감자와 양파도 썰어.","팬에 닭고기를 먼저 볶아 겉면을 익혀.","간장 3큰술, 올리고당 1큰술, 마늘과 물을 넣어.","감자를 넣고 속까지 익힌 뒤 양파를 넣어 마무리!"],sub:"닭고기 대신 돼지고기나 두부를 활용해도 좋아."},
+{cat:"일식",name:"가츠동 스타일 돈가스 덮밥",time:"20분",desc:"바삭한 돈가스에 달걀 소스를 곁들인 덮밥.",ingredients:"돈가스, 달걀, 양파, 밥, 간장, 물",steps:["돈가스를 바삭하게 튀기거나 에어프라이어에 조리해.","팬에 양파, 물, 간장을 넣고 끓여.","달걀을 풀어 붓고 살짝 익혀.","밥 위에 돈가스와 달걀 소스를 올려 완성!"],sub:"돈가스 대신 두부튀김이나 닭가슴살을 써도 좋아."},
+{cat:"양식",name:"감자 치즈 오븐구이",time:"30분",desc:"포슬포슬한 감자와 고소한 치즈의 만남.",ingredients:"감자 2개, 치즈, 우유, 소금, 후추",steps:["감자를 얇게 썰어 전자레인지에 4분 정도 익혀.","그릇에 감자를 담고 우유를 조금 부어.","치즈를 올리고 오븐이나 에어프라이어에서 노릇하게 구워.","소금과 후추로 마무리!"],sub:"우유 대신 두유를 사용해도 좋아."},
+{cat:"한식",name:"두부강정",time:"20분",desc:"겉은 바삭하고 속은 부드러운 두부 요리.",ingredients:"두부, 전분, 간장, 케첩, 올리고당, 식용유",steps:["두부의 물기를 빼고 깍둑썰기해 전분을 묻혀.","팬에 노릇하게 굽거나 튀겨.","간장, 케첩, 올리고당을 섞어 소스를 끓여.","두부를 넣고 골고루 버무려 완성!"],sub:"전분이 없으면 밀가루를 얇게 묻혀도 돼."},
+{cat:"중식",name:"채소 계란국수",time:"15분",desc:"간단한 국물과 채소로 만드는 따뜻한 한 그릇.",ingredients:"국수면, 달걀, 애호박, 당근, 간장, 육수",steps:["육수에 채 썬 애호박과 당근을 넣어 끓여.","국수면을 따로 삶아 찬물에 헹궈.","육수에 면을 넣고 간장으로 간해.","달걀물을 둘러 익혀 완성!"],sub:"국수면 대신 우동면을 사용해도 좋아."},
+{cat:"일식",name:"연어 마요 주먹밥",time:"15분",desc:"고소한 마요네즈와 연어를 넣은 한입 주먹밥.",ingredients:"밥, 익힌 연어, 마요네즈, 김가루, 소금",steps:["익힌 연어를 잘게 부숴.","밥에 연어, 마요네즈 조금, 김가루를 섞어.","한입 크기로 둥글게 빚어.","김가루를 한 번 더 묻혀 완성!"],sub:"연어 대신 참치나 잘게 찢은 달걀을 넣어도 좋아."},
+{cat:"양식",name:"프렌치 토스트",time:"10분",desc:"달걀물을 입혀 노릇하게 구운 달콤한 아침 메뉴.",ingredients:"식빵 2장, 달걀 1개, 우유, 설탕, 버터",steps:["달걀과 우유, 설탕을 섞어.","식빵을 달걀물에 앞뒤로 적셔.","버터를 녹인 팬에서 약불로 굽고.","양면이 노릇해지면 완성!"],sub:"우유 대신 두유를 사용해도 좋아."},
+{cat:"간단 요리",name:"채소 또띠아 롤",time:"15분",desc:"좋아하는 채소를 넣어 말아 먹는 간편 메뉴.",ingredients:"또띠아, 양상추, 오이, 당근, 달걀, 치즈",steps:["달걀을 부쳐 길게 썰어.","채소를 씻어 얇게 썰어.","또띠아 위에 채소와 달걀, 치즈를 올려.","단단히 말아 반으로 자르면 완성!"],sub:"또띠아 대신 얇은 빵이나 상추쌈으로 바꿔도 좋아."},
+{cat:"간단 요리",name:"바나나 요거트 볼",time:"5분",desc:"과일과 요거트를 담아 만드는 쉬운 간식.",ingredients:"바나나, 플레인 요거트, 시리얼, 견과류",steps:["바나나를 먹기 좋은 크기로 썰어.","그릇에 요거트를 담아.","바나나와 시리얼을 올려.","견과류를 뿌리면 완성!"],sub:"바나나 대신 딸기, 사과, 제철 과일을 사용해도 좋아."}
+];
+const grid=document.getElementById('grid'),search=document.getElementById('search'),category=document.getElementById('category');
+function render(){const q=search.value.trim().toLowerCase(),c=category.value;const filtered=recipes.filter(r=>(c==="전체"||r.cat===c)&&(r.name+" "+r.ingredients+" "+r.desc).toLowerCase().includes(q));grid.innerHTML=filtered.map((r)=>{const i=recipes.indexOf(r);return `<article class="card"><div class="top"><span class="badge">${r.cat}</span><span class="num">MENU ${String(i+1).padStart(2,'0')}</span></div><h2>${r.name}</h2><div class="desc">${r.desc}</div><div class="meta">⏱️ ${r.time}　·　재료 ${r.ingredients}</div><button class="secondary" onclick="toggle(${i})" aria-expanded="false" id="btn${i}">레시피 보기 +</button><div class="details" id="detail${i}"><strong>🥕 만드는 재료</strong>${r.ingredients}<strong>👩‍🍳 만드는 방법</strong><ol>${r.steps.map(s=>`<li>${s}</li>`).join('')}</ol><strong>🔁 대체 재료</strong>${r.sub}</div></article>`}).join('');document.getElementById('empty').style.display=filtered.length?'none':'block'}
+function toggle(i){const el=document.getElementById('detail'+i),btn=document.getElementById('btn'+i);el.classList.toggle('open');const open=el.classList.contains('open');btn.textContent=open?'레시피 접기 −':'레시피 보기 +';btn.setAttribute('aria-expanded',open)}
+search.addEventListener('input',render);category.addEventListener('change',render);render();
+const items=["소고기 또는 돼지고기","새우 또는 햄","닭고기","돈가스","참치캔","두부","달걀","파스타면","토마토소스","감자","김치","양파·당근·대파","애호박·오이·양상추","식빵·또띠아","바나나·요거트","치즈","간장·올리고당·마요네즈"];
+const checks=document.getElementById('checks');
+const shoppingSaveKey='ezSuperLab.recipe.shoppingChecklist.v1';
+checks.innerHTML=items.map((x,i)=>`<label><input type="checkbox" data-item-index="${i}"> ${x}</label>`).join('');
+const savedShopping=localStorage.getItem(shoppingSaveKey);
+if(savedShopping){
+ try{
+  const savedIndexes=JSON.parse(savedShopping);
+  checks.querySelectorAll('input[type=checkbox]').forEach((box)=>{box.checked=Array.isArray(savedIndexes)&&savedIndexes.includes(Number(box.dataset.itemIndex));});
+  document.getElementById('saveStatus').textContent='전에 저장한 장보기 체크 상태를 불러왔어.';
+ }catch(error){
+  localStorage.removeItem(shoppingSaveKey);
+ }
+}
+document.getElementById('saveShopping').addEventListener('click',()=>{
+ const boxes=[...checks.querySelectorAll('input[type=checkbox]')];
+ const checkedIndexes=boxes.filter(box=>box.checked).map(box=>Number(box.dataset.itemIndex));
+ const now=new Date();
+ // 다음 방문 때 체크 상태도 복원되도록 브라우저에 함께 저장
+ try{localStorage.setItem(shoppingSaveKey,JSON.stringify(checkedIndexes));}catch(error){}
+
+ // 장보기 목록을 PNG 이미지로 만들어 컴퓨터에 다운로드
+ const canvas=document.createElement('canvas');
+ const ctx=canvas.getContext('2d');
+ const width=1200, pad=76, lineHeight=66, titleHeight=210;
+ canvas.width=width;
+ canvas.height=titleHeight+boxes.length*lineHeight+pad;
+ ctx.fillStyle='#f8f6ff';ctx.fillRect(0,0,canvas.width,canvas.height);
+ ctx.fillStyle='#ffffff';ctx.beginPath();ctx.roundRect(28,28,width-56,canvas.height-56,28);ctx.fill();
+ ctx.fillStyle='#5145a5';ctx.font='bold 48px Arial, "Malgun Gothic", sans-serif';ctx.fillText('이지레시피 장보기 체크리스트',pad,112);
+ ctx.fillStyle='#746e80';ctx.font='26px Arial, "Malgun Gothic", sans-serif';ctx.fillText('저장 날짜: '+now.toLocaleString('ko-KR'),pad,160);
+ ctx.strokeStyle='#eee8f0';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(pad,190);ctx.lineTo(width-pad,190);ctx.stroke();
+ boxes.forEach((box,i)=>{
+  const y=245+i*lineHeight;
+  ctx.strokeStyle=box.checked?'#7657b5':'#aaa3b5';ctx.lineWidth=4;ctx.beginPath();ctx.roundRect(pad,y-27,30,30,6);ctx.stroke();
+  if(box.checked){ctx.strokeStyle='#7657b5';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(pad+6,y-11);ctx.lineTo(pad+13,y-3);ctx.lineTo(pad+26,y-21);ctx.stroke();}
+  ctx.fillStyle=box.checked?'#8c8794':'#302b3d';ctx.font='28px Arial, "Malgun Gothic", sans-serif';ctx.fillText(box.parentElement.textContent.trim(),pad+52,y);
+ });
+ ctx.fillStyle='#746e80';ctx.font='20px Arial, "Malgun Gothic", sans-serif';ctx.fillText('ez Super Lab · 이지레시피',pad,canvas.height-48);
+ canvas.toBlob(blob=>{
+  if(!blob){document.getElementById('saveStatus').textContent='PNG 파일을 만들지 못했어. 다시 눌러 줘.';return;}
+  const url=URL.createObjectURL(blob);const link=document.createElement('a');
+  link.href=url;link.download='이지레시피_장보기체크리스트.png';document.body.appendChild(link);link.click();link.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),1000);
+  document.getElementById('saveStatus').textContent='PNG 파일을 컴퓨터에 다운로드했어!';
+ },'image/png');
+});
+</script>
+</body>
+</html>

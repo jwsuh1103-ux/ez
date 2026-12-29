@@ -1,0 +1,50 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>홈 | 이지슈퍼랩</title><style>
+:root{--ink:#38334b;--muted:#777187;--purple:#7664df;--pink:#ffe0ed;--blue:#dceeff;--green:#ddf7e7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#f0f5ff,#f3fff6);min-height:100vh}
+header{max-width:1100px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:1.45rem;font-weight:900;color:#5145a5;text-decoration:none}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a,.account a{padding:9px 12px;border-radius:12px;background:#fff;text-decoration:none;color:#5145a5;font-weight:700;font-size:.92rem}
+.account{display:flex;gap:8px}.account a:last-child,.primary{background:var(--purple);color:#fff}
+main{max-width:1100px;margin:auto;padding:22px 20px 50px}.hero,.panel{background:rgba(255,255,255,.88);border:2px solid #fff;border-radius:28px;padding:30px;box-shadow:0 14px 40px #50408012}
+.hero{text-align:center;padding:58px 20px}.hero h1{font-size:clamp(2.2rem,7vw,4rem);margin:0;background:linear-gradient(90deg,#ff6f9f,#ffb84d,#5abbe9,#8b78e8);background-clip:text;color:transparent}
+h1{margin-top:0}h2{margin-top:0}.muted{color:var(--muted);line-height:1.65}.section-title{margin:38px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{display:block;min-height:160px;padding:22px;border-radius:23px;text-decoration:none;color:var(--ink);box-shadow:0 10px 28px #32285010;transition:.18s}.card:hover{transform:translateY(-4px)}
+.pink{background:var(--pink)}.blue{background:var(--blue)}.green{background:var(--green)}.emoji{font-size:2rem}.card h3{margin:12px 0 7px}.card p{margin:0;line-height:1.5;color:#514d60}
+form{display:grid;gap:10px;max-width:560px}label{font-weight:700;font-size:.92rem}input,textarea,select{width:100%;padding:13px 14px;border:1px solid #dce2ef;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}textarea{min-height:110px;resize:vertical}
+button,.button{border:0;border-radius:12px;padding:12px 17px;background:var(--purple);color:#fff;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.button.secondary{background:#eef0ff;color:#5145a5}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.notice{margin-top:18px;padding:14px 16px;border-radius:15px;background:#fff8e8;color:#85682d;line-height:1.55}
+.item{background:#fff;border:1px solid #ececf5;border-radius:16px;padding:16px;margin:10px 0}.item p{white-space:pre-wrap}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr}.hero{padding:42px 16px}.account{width:100%}}
+
+
+</style></head><body>
+<header>
+ <a class="logo" href="index.html">🌈 ez Super Lab</a>
+ <nav>
+  <a href="search.html">이지검색</a><a href="play.html">이지재생</a><a href="video.html">이지영상</a><a href="ai.html">이지AI</a><a href="learning.html">이지학습</a>
+  <a href="puzzle.html">숫자퍼즐</a><a href="shop.html">이지구매</a><a href="board.html">이지보드</a>
+  <a href="debate.html">이지토론</a>
+ </nav>
+ <div class="account"><a href="login.html">로그인</a><a href="signup.html">회원가입</a></div>
+</header>
+<main>
+<section class="hero"><h1>ez Super Lab</h1><p class="muted">✨ 누구나 환영해요! 즐겁고 편리한 공간, 이지슈퍼랩</p></section>
+<h2 class="section-title">즐겁게 둘러보세요!</h2>
+<section class="cards">
+<a class="card pink" href="search.html"><div class="emoji">🔎</div><h3>이지검색</h3><p>궁금한 것을 검색해 보세요.</p></a>
+<a class="card blue" href="play.html"><div class="emoji">▶️</div><h3>이지재생</h3><p>영상을 검색하고 감상하는 시청 공간</p></a>
+<a class="card green" href="video.html"><div class="emoji">🎬</div><h3>이지영상</h3><p>내 채널과 영상을 관리하는 제작자 공간</p></a>
+<a class="card pink" href="puzzle.html"><div class="emoji">🧩</div><h3>이지숫자퍼즐</h3><p>숫자 퍼즐 공간으로 이동해요.</p></a>
+<a class="card blue" href="shop.html"><div class="emoji">🛍️</div><h3>이지구매</h3><p>상품 안내 페이지를 둘러봐요.</p></a>
+<a class="card green" href="signup.html"><div class="emoji">💡</div><h3>이지가입</h3><p>회원가입 화면을 열어요.</p></a>
+<a class="card pink" href="board.html"><div class="emoji">📋</div><h3>이지보드</h3><p>브라우저에 글을 남겨요.</p></a>
+<a class="card green" href="debate.html"><div class="emoji">💬</div><h3>이지토론</h3><p>주제에 대한 의견을 적어봐요.</p></a>
+
+<a class="card pink" href="ai.html"><div class="emoji">🤖</div><h3>이지AI</h3><p>질문하고 답변을 받는 AI 도우미</p></a>
+<a class="card blue" href="learning.html"><div class="emoji">📚</div><h3>이지학습</h3><p>국어·수학·영어·미술·음악·환경 학습</p></a>
+<a class="card green" href="recipe.html"><div class="emoji">🍽️</div><h3>이지레시피</h3><p>14가지 메뉴와 장보기 목록</p></a>
+</section>
+</main><footer>© 2026 ez Super Lab · 이지슈퍼랩</footer><script></script>
+
+</body></html>

@@ -1,0 +1,18 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이지학습 | ez Super Lab</title>
+<style>
+:root{--ink:#38334b;--muted:#777187;--purple:#7664df}*{box-sizing:border-box}body{margin:0;font-family:Arial,"Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#f0f5ff,#f3fff6);min-height:100vh}
+header{max-width:1100px;margin:auto;padding:20px;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}a{color:#5145a5}nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:9px 12px;border-radius:12px;background:#fff;text-decoration:none;font-weight:700}
+main{max-width:1000px;margin:auto;padding:22px 20px 50px}.panel{background:#fff;border-radius:26px;padding:26px;box-shadow:0 14px 40px #50408012}h1{margin-top:0}.muted{color:var(--muted);line-height:1.6}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}.subject{background:#f4f2ff;border-radius:18px;padding:18px}.subject h2{margin:0 0 8px}.subject button{border:0;border-radius:11px;padding:10px 14px;background:var(--purple);color:white;font-weight:700;cursor:pointer}.subject small{display:block;color:var(--muted);margin:9px 0}.notice{background:#fff8e8;padding:14px;border-radius:14px;margin-top:18px}
+</style></head><body><header><a href="index.html"><b>🌈 ez Super Lab</b></a><nav><a href="index.html">홈</a><a href="video.html">이지영상</a><a href="play.html">이지재생</a><a href="ai.html">이지AI</a></nav></header>
+<main><section class="panel"><h1>📚 이지학습</h1><p class="muted">로그인한 뒤 과목을 선택해 학습하는 공간이에요. 원하는 과목을 선택하면 다음 방문에도 선택이 저장됩니다.</p>
+<div id="loginNotice" class="notice">학습 이용 전 로그인해 주세요. <a href="login.html">로그인하기</a></div>
+<h2>과목 선택</h2><div class="grid" id="subjects"></div><p class="muted" id="saved"></p>
+<div class="notice">수학 학습 콘텐츠는 직접 추가할 수 있도록 별도 페이지로 연결합니다. 수학 외 과목 콘텐츠는 순차적으로 채워 넣을 수 있는 과목별 학습 공간입니다. 이 화면의 로그인 확인은 현재 브라우저에 로그인 표시가 있는지 확인하는 기본 연결이며, 안전한 실제 회원 인증에는 서버가 필요합니다.</div>
+</section></main><script>
+const subjects=[["국어","📖","무료"],["수학","➗","유료 과목"],["영어","🔤","무료"],["미술","🎨","무료"],["음악","🎵","무료"],["환경","🌱","무료"]];
+const root=document.getElementById('subjects');const saved=JSON.parse(localStorage.getItem('ezSubjects')||'[]');
+const logged=localStorage.getItem('ezLoggedIn')==='true'||sessionStorage.getItem('ezLoggedIn')==='true';
+document.getElementById('loginNotice').style.display=logged?'none':'block';
+function render(){root.innerHTML='';subjects.forEach(([name,icon,fee])=>{const card=document.createElement('article');card.className='subject';const h=document.createElement('h2');h.textContent=icon+' '+name;const small=document.createElement('small');small.textContent=fee+(saved.includes(name)?' · 선택됨':'');const btn=document.createElement('button');btn.textContent=saved.includes(name)?'선택 해제':'과목 선택';btn.onclick=()=>{if(!logged){location.href='login.html';return}const next=new Set(JSON.parse(localStorage.getItem('ezSubjects')||'[]'));next.has(name)?next.delete(name):next.add(name);localStorage.setItem('ezSubjects',JSON.stringify([...next]));render()};card.append(h,small,btn);if(name==='수학'){const a=document.createElement('p');const link=document.createElement('a');link.href='math.html';link.textContent='이지수학 열기';a.append(link);card.append(a)}root.append(card)});document.getElementById('saved').textContent=saved.length?'선택한 과목: '+saved.join(', '):'아직 선택한 과목이 없어요.'}
+render();
+</script></body></html>

@@ -1,0 +1,36 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이지게임 | 이지슈퍼랩</title><style>
+:root{--ink:#38334b;--muted:#777187;--purple:#7664df;--pink:#ffe0ed;--blue:#dceeff;--green:#ddf7e7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#f0f5ff,#f3fff6);min-height:100vh}
+header{max-width:1100px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:1.45rem;font-weight:900;color:#5145a5;text-decoration:none}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a,.account a{padding:9px 12px;border-radius:12px;background:#fff;text-decoration:none;color:#5145a5;font-weight:700;font-size:.92rem}
+.account{display:flex;gap:8px}.account a:last-child,.primary{background:var(--purple);color:#fff}
+main{max-width:1100px;margin:auto;padding:22px 20px 50px}.hero,.panel{background:rgba(255,255,255,.88);border:2px solid #fff;border-radius:28px;padding:30px;box-shadow:0 14px 40px #50408012}
+.hero{text-align:center;padding:58px 20px}.hero h1{font-size:clamp(2.2rem,7vw,4rem);margin:0;background:linear-gradient(90deg,#ff6f9f,#ffb84d,#5abbe9,#8b78e8);background-clip:text;color:transparent}
+h1{margin-top:0}h2{margin-top:0}.muted{color:var(--muted);line-height:1.65}.section-title{margin:38px 0 16px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}.card{display:block;min-height:160px;padding:22px;border-radius:23px;text-decoration:none;color:var(--ink);box-shadow:0 10px 28px #32285010;transition:.18s}.card:hover{transform:translateY(-4px)}
+.pink{background:var(--pink)}.blue{background:var(--blue)}.green{background:var(--green)}.emoji{font-size:2rem}.card h3{margin:12px 0 7px}.card p{margin:0;line-height:1.5;color:#514d60}
+form{display:grid;gap:10px;max-width:560px}label{font-weight:700;font-size:.92rem}input,textarea,select{width:100%;padding:13px 14px;border:1px solid #dce2ef;border-radius:12px;background:#fff;font:inherit;color:var(--ink)}textarea{min-height:110px;resize:vertical}
+button,.button{border:0;border-radius:12px;padding:12px 17px;background:var(--purple);color:#fff;font-weight:700;font-size:1rem;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary,.button.secondary{background:#eef0ff;color:#5145a5}.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}.notice{margin-top:18px;padding:14px 16px;border-radius:15px;background:#fff8e8;color:#85682d;line-height:1.55}
+.item{background:#fff;border:1px solid #ececf5;border-radius:16px;padding:16px;margin:10px 0}.item p{white-space:pre-wrap}
+footer{text-align:center;padding:25px;color:var(--muted);font-size:.9rem}
+@media(max-width:760px){header{align-items:flex-start;flex-direction:column}.cards{grid-template-columns:1fr}.hero{padding:42px 16px}.account{width:100%}}
+
+.admin-danger{background:linear-gradient(135deg,#160d12,#4b0714)!important;color:#ff526b!important;border:1px solid #a90028;box-shadow:0 0 13px #e0003b55, inset 0 0 10px #e0003b22;text-shadow:0 0 7px #ff1744;letter-spacing:.04em}
+.admin-danger:hover{background:#78001d!important;color:#fff!important;box-shadow:0 0 20px #ff1744aa}
+</style></head><body>
+<header>
+ <a class="logo" href="index.html">🌈 ez Super Lab</a>
+ <nav>
+  <a href="search.html">이지검색</a><a href="play.html">이지재생</a><a href="video.html">이지영상</a>
+  <a href="puzzle.html">숫자퍼즐</a><a href="shop.html">이지구매</a><a href="board.html">이지보드</a>
+  <a href="game.html">이지게임</a><a href="debate.html">이지토론</a>
+ </nav>
+ <div class="account"><a href="login.html">로그인</a><a href="signup.html">회원가입</a><a href="blocked.html" class="admin-danger">☠ 관리자</a></div>
+</header>
+<main>
+<section class="panel"><h1>🎮 이지게임 - 숫자 맞히기</h1><p class="muted">1부터 10까지의 숫자를 맞혀 보세요!</p><p id="hint">숫자를 골라 보세요.</p><div class="row"><input id="guess" type="number" min="1" max="10" style="max-width:180px" placeholder="1~10"><button id="try">정답 확인</button><button class="secondary" id="reset">새 게임</button></div><p id="result"></p></section>
+</main><footer>© 2026 ez Super Lab · 이지슈퍼랩</footer><script>let answer=Math.floor(Math.random()*10)+1;document.getElementById('try').onclick=()=>{let n=Number(document.getElementById('guess').value);let r=document.getElementById('result');if(n<1||n>10){r.textContent='1부터 10 사이 숫자를 입력해 주세요.'}else if(n===answer){r.textContent='정답이에요! 🎉 새 게임을 눌러 다시 해봐요.'}else{r.textContent=n<answer?'더 큰 숫자예요!':'더 작은 숫자예요!'}};document.getElementById('reset').onclick=()=>{answer=Math.floor(Math.random()*10)+1;document.getElementById('guess').value='';document.getElementById('result').textContent='새 숫자를 정했어요!'};</script>
+
+</body></html>

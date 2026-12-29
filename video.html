@@ -1,0 +1,37 @@
+<!doctype html><html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>이지영상 | 채널 관리</title><style>
+:root{--ink:#38334b;--muted:#777187;--purple:#7664df;--pink:#ffe0ed;--blue:#dceeff;--green:#ddf7e7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#f0f5ff,#f3fff6);min-height:100vh}
+header{max-width:1100px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:1.4rem;font-weight:900;color:#5145a5;text-decoration:none}
+nav{display:flex;gap:8px;flex-wrap:wrap}nav a{padding:9px 12px;border-radius:12px;background:#fff;text-decoration:none;color:#5145a5;font-weight:700;font-size:.92rem}
+main{max-width:1100px;margin:auto;padding:22px 20px 50px}.panel{background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:26px;padding:26px;box-shadow:0 14px 40px #50408012}
+h1{margin:0 0 8px;font-size:clamp(1.8rem,5vw,2.6rem)}h2{margin-top:0}.muted{color:var(--muted);line-height:1.65}
+button,.button{border:0;border-radius:12px;padding:11px 16px;background:var(--purple);color:white;font-weight:700;cursor:pointer;text-decoration:none;display:inline-block}
+button.secondary{background:#eef0ff;color:#5145a5}input,textarea{padding:12px;border:1px solid #dce2ef;border-radius:12px;font:inherit;width:100%;margin:6px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.tile,.video-card{background:white;border:1px solid #ececf5;border-radius:18px;padding:16px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.notice{background:#fff8e8;color:#85682d;padding:13px;border-radius:13px;margin-top:14px}
+video{width:100%;max-height:520px;background:#151515;border-radius:16px}.video-card video{max-height:180px}
+footer{text-align:center;padding:24px;color:var(--muted)}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}}
+</style></head><body>
+<header><a class="logo" href="index.html">🌈 ez Super Lab</a><nav>
+<a href="index.html">홈</a><a href="play.html">이지재생</a><a href="video.html">이지영상</a>
+<a href="search.html">이지검색</a><a href="board.html">이지보드</a></nav></header><main><section class="panel">
+<h1>🎬 이지영상</h1><p class="muted">내 채널을 만들고 영상을 등록·관리하는 제작자 공간이에요.</p>
+<div class="grid">
+<div class="tile"><h2>내 채널</h2><label>채널 이름</label><input id="channelName" placeholder="예: 정우의 재미있는 영상"><label>채널 소개</label><textarea id="channelDesc" rows="3" placeholder="채널을 소개해 주세요."></textarea><button id="saveChannel">채널 정보 저장</button><p id="channelStatus" class="muted"></p></div>
+<div class="tile"><h2>영상 올리기</h2><label>영상 제목</label><input id="videoTitle" placeholder="영상 제목을 입력하세요"><label>영상 설명</label><textarea id="videoDesc" rows="3" placeholder="영상 설명을 입력하세요."></textarea><label>영상 파일</label><input id="videoFile" type="file" accept="video/*"><button id="upload">영상 등록</button><p id="uploadStatus" class="muted">영상은 이 브라우저의 저장 공간에 보관됩니다.</p></div>
+</div>
+<h2 style="margin-top:28px">내 영상 관리</h2><div id="myVideos" class="grid"></div>
+<div class="notice">현재 버전은 같은 브라우저에서 영상 등록·재생·삭제를 시험할 수 있어요. 다른 사람의 기기에서도 영상이 보이게 하려면 별도의 서버 저장소와 로그인 서버를 연결해야 합니다. 큰 영상 파일은 브라우저 저장 용량 제한을 받을 수 있어요.</div>
+</section></main><footer>© 2026 ez Super Lab</footer>
+<script>
+const DB='ezSuperLabMedia', STORE='videos';
+function openDB(){return new Promise((ok,no)=>{const q=indexedDB.open(DB,1);q.onupgradeneeded=()=>{const d=q.result;if(!d.objectStoreNames.contains(STORE))d.createObjectStore(STORE,{keyPath:'id',autoIncrement:true})};q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function all(){const d=await openDB();return new Promise((ok,no)=>{const q=d.transaction(STORE).objectStore(STORE).getAll();q.onsuccess=()=>ok(q.result);q.onerror=()=>no(q.error)})}
+async function refresh(){const list=document.getElementById('myVideos');list.innerHTML='';for(const v of await all()){const el=document.createElement('div');el.className='video-card';const title=document.createElement('h3');title.textContent=v.title;const desc=document.createElement('p');desc.textContent=v.description||'';const meta=document.createElement('p');meta.className='muted';meta.textContent=(v.fileName||'영상 파일')+' · '+new Date(v.created).toLocaleString();const del=document.createElement('button');del.className='secondary';del.textContent='삭제';del.onclick=async()=>{const d=await openDB();d.transaction(STORE,'readwrite').objectStore(STORE).delete(v.id);refresh()};el.append(title,desc,meta,del);list.append(el)}if(!list.children.length)list.innerHTML='<p class="muted">아직 등록한 영상이 없어요.</p>'}
+const saved=JSON.parse(localStorage.getItem('ezChannel')||'{}');channelName.value=saved.name||'';channelDesc.value=saved.desc||'';
+saveChannel.onclick=()=>{localStorage.setItem('ezChannel',JSON.stringify({name:channelName.value.trim(),desc:channelDesc.value.trim()}));channelStatus.textContent='채널 정보가 이 브라우저에 저장됐어요.'};
+upload.onclick=async()=>{const f=videoFile.files[0],t=videoTitle.value.trim();if(!f||!t){uploadStatus.textContent='영상 파일과 제목을 모두 입력해 주세요.';return}if(!f.type.startsWith('video/')){uploadStatus.textContent='동영상 파일을 선택해 주세요.';return}upload.disabled=true;uploadStatus.textContent='영상 등록 중…';try{const d=await openDB();const tx=d.transaction(STORE,'readwrite');tx.objectStore(STORE).add({title:t,description:videoDesc.value.trim(),fileName:f.name,blob:f,created:Date.now()});tx.oncomplete=()=>{uploadStatus.textContent='영상이 등록됐어요! 이지재생에서 확인할 수 있어요.';videoTitle.value='';videoDesc.value='';videoFile.value='';upload.disabled=false;refresh()};tx.onerror=()=>{throw tx.error}}catch(e){uploadStatus.textContent='저장하지 못했어요. 브라우저 저장 공간을 확인해 주세요.';upload.disabled=false}};
+refresh();
+</script></body></html>

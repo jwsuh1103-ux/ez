@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>이지AI | ez Super Lab</title>
+<style>
+:root{--ink:#38334b;--muted:#777187;--purple:#7664df;--pink:#ffe0ed;--blue:#dceeff;--green:#ddf7e7}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,"Malgun Gothic",sans-serif;color:var(--ink);background:linear-gradient(135deg,#fff4f8,#f0f5ff,#f3fff6);min-height:100vh}
+header{max-width:1100px;margin:auto;padding:20px;display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap}
+.logo{font-size:1.45rem;font-weight:900;color:#5145a5;text-decoration:none}
+nav,.account{display:flex;gap:8px;flex-wrap:wrap}nav a,.account a{padding:9px 12px;border-radius:12px;background:#fff;text-decoration:none;color:#5145a5;font-weight:700;font-size:.92rem}
+.account a:last-child{background:var(--purple);color:#fff}
+main{max-width:1000px;margin:auto;padding:18px 20px 42px}
+.shell{background:rgba(255,255,255,.92);border:2px solid #fff;border-radius:26px;box-shadow:0 14px 40px #50408012;overflow:hidden}
+.top{padding:22px 24px;background:linear-gradient(110deg,#fbe5f0,#e7edff,#e4f8eb);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top h1{margin:0;font-size:1.65rem;color:#5145a5}.top p{margin:6px 0 0;color:var(--muted)}
+.actions{display:flex;gap:8px;flex-wrap:wrap}
+button{border:0;border-radius:12px;padding:11px 15px;background:var(--purple);color:#fff;font-weight:700;font-size:.95rem;cursor:pointer}
+button.light{background:#fff;color:#5145a5;border:1px solid #e5e2f7}
+#chat{height:min(60vh,600px);min-height:360px;overflow:auto;padding:22px;display:flex;flex-direction:column;gap:14px}
+.message{max-width:min(82%,700px);padding:13px 16px;border-radius:18px;line-height:1.65;white-space:pre-wrap;overflow-wrap:anywhere}
+.bot{align-self:flex-start;background:#f0efff;border:1px solid #e3e0ff}
+.user{align-self:flex-end;background:#e5f5ff;border:1px solid #d4ebfa}
+.who{font-size:.76rem;font-weight:800;color:#7664df;margin-bottom:5px}
+.welcome{align-self:center;text-align:center;max-width:620px;margin:auto;color:var(--muted);line-height:1.7}
+.welcome strong{display:block;font-size:1.3rem;color:#5145a5;margin-bottom:8px}
+.composer{padding:16px 20px 20px;border-top:1px solid #eeeaf7;background:#fff}
+form{display:flex;gap:10px;align-items:flex-end}
+textarea{flex:1;min-height:52px;max-height:160px;resize:vertical;border:1px solid #dce2ef;border-radius:15px;padding:14px;font:inherit;color:var(--ink);outline:none}
+textarea:focus{border-color:#9c8ff0;box-shadow:0 0 0 3px #7664df18}
+.hint{font-size:.78rem;color:var(--muted);margin:9px 2px 0;line-height:1.5}
+.suggestions{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;justify-content:center}
+.suggestions button{background:#fff;color:#5145a5;border:1px solid #e7e3fa;font-weight:600}
+.status{font-size:.8rem;color:var(--muted);min-height:1.2em;margin-top:8px}
+footer{text-align:center;padding:20px;color:var(--muted);font-size:.88rem}
+@media(max-width:700px){header{align-items:flex-start;flex-direction:column}.message{max-width:94%}form{align-items:stretch}form button{padding:10px}}
+</style>
+</head>
+<body>
+<header>
+ <a class="logo" href="index.html">🌈 ez Super Lab</a>
+ <nav>
+  <a href="search.html">이지검색</a><a href="play.html">이지재생</a><a href="puzzle.html">숫자퍼즐</a>
+  <a href="shop.html">이지구매</a><a href="board.html">이지보드</a><a href="debate.html">이지토론</a><a href="ai.html">이지AI</a>
+ </nav>
+ <div class="account"><a href="login.html">로그인</a><a href="signup.html">회원가입</a></div>
+</header>
+<main>
+<section class="shell">
+ <div class="top">
+  <div><h1>✨ 이지AI</h1><p>질문하고, 배우고, 함께 생각하는 나만의 AI 도우미</p></div>
+  <div class="actions"><button class="light" id="newChat" type="button">새 대화</button><button class="light" id="clearChat" type="button">대화 지우기</button></div>
+ </div>
+ <div id="chat" aria-live="polite">
+  <div class="welcome" id="welcome"><strong>안녕! 나는 이지AI야 😊</strong>궁금한 점을 편하게 물어봐! 공부, 글쓰기, 아이디어 정리도 도와줄게.
+   <div class="suggestions">
+    <button type="button" data-prompt="초등학생도 이해할 수 있게 태양계를 설명해 줘.">태양계 설명해 줘</button>
+    <button type="button" data-prompt="재미있는 이야기 하나 만들어 줘.">이야기 만들어 줘</button>
+    <button type="button" data-prompt="오늘 공부 계획을 세워 줘.">공부 계획 세우기</button>
+   </div>
+  </div>
+ </div>
+ <div class="composer">
+  <form id="chatForm"><textarea id="prompt" placeholder="이지AI에게 메시지 보내기..." rows="1" required></textarea><button id="send" type="submit">보내기 ↑</button></form>
+  <div class="status" id="status" role="status"></div>
+  <p class="hint">대화 내용은 이 브라우저에 저장됩니다. 실제 AI 답변을 받으려면 별도 서버와 API 연결이 필요합니다. API 키를 이 HTML 파일에 직접 입력하지 마세요.</p>
+ </div>
+</section>
+</main>
+<footer>© 2026 ez Super Lab · 이지슈퍼랩</footer>
+<script>
+// GitHub Pages는 서버 코드를 실행하지 않습니다.
+// 백엔드를 배포한 뒤 아래 주소를 실제 주소로 바꿔 주세요.
+const API_URL = (location.hostname === "localhost" || location.hostname === "127.0.0.1")
+  ? "http://localhost:8787/api/chat"
+  : "https://YOUR-BACKEND-DOMAIN/api/chat";
+const chatEl=document.getElementById("chat"), form=document.getElementById("chatForm");
+const input=document.getElementById("prompt"), statusEl=document.getElementById("status"), sendBtn=document.getElementById("send");
+let messages=JSON.parse(localStorage.getItem("ezAI.messages")||"[]");
+function save(){localStorage.setItem("ezAI.messages",JSON.stringify(messages));}
+function bubble(role,text){
+ const welcome=document.getElementById("welcome"); if(welcome) welcome.remove();
+ const el=document.createElement("div");el.className="message "+(role==="user"?"user":"bot");
+ const who=document.createElement("div");who.className="who";who.textContent=role==="user"?"나":"이지AI";
+ const body=document.createElement("div");body.textContent=text;el.append(who,body);chatEl.append(el);chatEl.scrollTop=chatEl.scrollHeight;
+}
+function render(){chatEl.innerHTML="";if(!messages.length){chatEl.innerHTML='<div class="welcome" id="welcome"><strong>안녕! 나는 이지AI야 😊</strong>궁금한 점을 편하게 물어봐! 공부, 글쓰기, 아이디어 정리도 도와줄게.<div class="suggestions"><button type="button" data-prompt="초등학생도 이해할 수 있게 태양계를 설명해 줘.">태양계 설명해 줘</button><button type="button" data-prompt="재미있는 이야기 하나 만들어 줘.">이야기 만들어 줘</button><button type="button" data-prompt="오늘 공부 계획을 세워 줘.">공부 계획 세우기</button></div></div>';return;}messages.forEach(m=>bubble(m.role,m.content));}
+async function sendMessage(text){
+ const clean=text.trim();if(!clean)return;
+ messages.push({role:"user",content:clean});save();bubble("user",clean);input.value="";statusEl.textContent="이지AI가 생각하고 있어요…";sendBtn.disabled=true;
+ if(API_URL.includes("YOUR-BACKEND-DOMAIN")){
+   const msg="이지AI 화면은 준비됐어요! 실제 AI 답변을 연결하려면 서버를 배포한 뒤 ai.html의 API_URL에 서버 주소를 입력해야 해요. 지금은 API 서버 주소가 설정되지 않았어요.";
+   messages.push({role:"assistant",content:msg});save();bubble("assistant",msg);statusEl.textContent="서버 연결 대기 중";sendBtn.disabled=false;return;
+ }
+ try{
+  const response=await fetch(API_URL,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({messages})});
+  const data=await response.json();if(!response.ok)throw new Error(data.error||"서버 응답 오류");
+  const answer=data.reply||"답변을 받지 못했어요.";messages.push({role:"assistant",content:answer});save();bubble("assistant",answer);statusEl.textContent="";
+ }catch(err){const msg="연결에 실패했어요: "+err.message+"\n서버가 실행 중인지, API 주소와 API 키가 설정되었는지 확인해 주세요.";bubble("assistant",msg);statusEl.textContent="연결 오류";}
+ finally{sendBtn.disabled=false;input.focus();}
+}
+form.addEventListener("submit",e=>{e.preventDefault();sendMessage(input.value);});
+input.addEventListener("keydown",e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();form.requestSubmit();}});
+document.getElementById("newChat").addEventListener("click",()=>{messages=[];save();render();statusEl.textContent="새 대화를 시작했어요.";});
+document.getElementById("clearChat").addEventListener("click",()=>{if(confirm("저장된 대화를 모두 지울까요?")){messages=[];save();render();statusEl.textContent="대화를 지웠어요."; }});
+document.addEventListener("click",e=>{const b=e.target.closest("[data-prompt]");if(b){input.value=b.dataset.prompt;input.focus();}});
+render();
+</script>
+</body></html>
